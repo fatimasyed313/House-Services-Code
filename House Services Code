@@ -1,0 +1,139 @@
+
+# HOUSE SERVICE APP
+
+print("===================================")
+print("       WELCOME TO HOUSE SERVICE")
+print("===================================")
+
+# Available Services
+services = {
+    "1": ("House Cleaning", 2000),
+    "2": ("Plumbing", 1500),
+    "3": ("Electrician", 1800),
+    "4": ("Painting", 5000),
+    "5": ("AC Repair", 2500),
+    "6": ("Carpenter", 2000)
+}
+
+# Store customer bookings
+bookings = []
+
+
+# Function to display services
+def show_services():
+
+    print("\n========= AVAILABLE SERVICES =========")
+
+    for number, service in services.items():
+
+        print(number, ".", service[0], "- Rs.", service[1])
+
+
+# Function to book a service
+def book_service():
+
+    print("\n========= BOOK A SERVICE =========")
+
+    name = input("Enter your name: ")
+
+    phone = input("Enter your phone number: ")
+
+    address = input("Enter your home address: ")
+
+    show_services()
+
+    choice = input("\nSelect a service number: ")
+
+    if choice in services:
+
+        service_name = services[choice][0]
+
+        price = services[choice][1]
+
+        booking = {
+            "name": name,
+            "phone": phone,
+            "address": address,
+            "service": service_name,
+            "price": price
+        }
+
+        bookings.append(booking)
+
+        print("\nYour service has been booked successfully!")
+
+        print("Customer Name:", name)
+
+        print("Selected Service:", service_name)
+
+        print("Service Price: Rs.", price)
+
+    else:
+
+        print("\nInvalid service selection!")
+
+
+# Function to show all bookings
+def show_bookings():
+
+    print("\n========= YOUR BOOKINGS =========")
+
+    if len(bookings) == 0:
+
+        print("No bookings available.")
+
+    else:
+
+        for booking in bookings:
+
+            print("\nCustomer Name:", booking["name"])
+
+            print("Phone Number:", booking["phone"])
+
+            print("Address:", booking["address"])
+
+            print("Service:", booking["service"])
+
+            print("Price: Rs.", booking["price"])
+
+            print("--------------------------------")
+
+
+# Main Menu
+while True:
+
+    print("\n========== MAIN MENU ==========")
+
+    print("1. View Services")
+
+    print("2. Book a Service")
+
+    print("3. View My Bookings")
+
+    print("4. Exit")
+
+    choice = input("\nEnter your choice: ")
+
+    if choice == "1":
+
+        show_services()
+
+    elif choice == "2":
+
+        book_service()
+
+    elif choice == "3":
+
+        show_bookings()
+
+    elif choice == "4":
+
+        print("\nThank you for using House Service App!")
+
+        print("Have a nice day!")
+
+        break
+
+    else:
+
+        print("\nInvalid choice! Please try again.")
